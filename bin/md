@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+NODE_BIN="${MD_NODE_BIN:-}"
+if [ -z "$NODE_BIN" ] || [ ! -x "$NODE_BIN" ]; then
+  NODE_BIN="$(command -v node 2>/dev/null || true)"
+fi
+if [ -z "$NODE_BIN" ] || [ ! -x "$NODE_BIN" ]; then
+  for candidate in "$HOME"/.nvm/versions/node/*/bin/node; do
+    if [ -x "$candidate" ]; then
+      NODE_BIN="$candidate"
+    fi
+  done
+fi
+if [ -z "$NODE_BIN" ] || [ ! -x "$NODE_BIN" ]; then
+  echo "md: node (>= 20) not found in PATH or ~/.nvm. Set MD_NODE_BIN=/path/to/node." >&2
+  exit 1
+fi
+
+# Portable symlink resolution (works on both GNU Linux and macOS without GNU readlink -f)
+SOURCE="${BASH_SOURCE[0]}"
+while [ -L "$SOURCE" ]; do
+  DIR="$(cd -P "$(dirname "$SOURCE")" && pwd)"
+  SOURCE="$(readlink "$SOURCE")"
+  [[ "$SOURCE" != /* ]] && SOURCE="$DIR/$SOURCE"
+done
+SCRIPT_DIR="$(cd -P "$(dirname "$SOURCE")" && pwd)"
+exec "$NODE_BIN" "$SCRIPT_DIR/md-cli.mjs" "$@"

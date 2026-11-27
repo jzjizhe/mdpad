@@ -1,0 +1,45 @@
+{
+  "name": "mdpad",
+  "version": "0.2.0",
+  "type": "module",
+  "license": "MIT",
+  "description": "Fast CLI-launched single-file Markdown reader & source-preserving web editor",
+  "bin": {
+    "md": "./bin/md"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jzjizhe/mdpad.git"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "server": "node server/server.mjs",
+    "test": "node --test tests/e2e.test.mjs"
+  },
+  "dependencies": {
+    "@codemirror/autocomplete": "^6.18.6",
+    "@codemirror/commands": "^6.8.1",
+    "@codemirror/lang-markdown": "^6.3.2",
+    "@codemirror/language": "^6.11.0",
+    "@codemirror/language-data": "^6.5.1",
+    "@codemirror/search": "^6.5.10",
+    "@codemirror/state": "^6.5.2",
+    "@codemirror/view": "^6.36.5",
+    "@lezer/common": "^1.2.3",
+    "@lezer/highlight": "^1.2.1",
+    "@lezer/markdown": "^1.4.2",
+    "dompurify": "^3.2.4",
+    "highlight.js": "^11.11.1",
+    "katex": "^0.16.21",
+    "markdown-it": "^14.1.0",
+    "mermaid": "^11.6.0",
+    "ws": "^8.18.1"
+  },
+  "devDependencies": {
+    "vite": "^6.2.0"
+  }
+}
